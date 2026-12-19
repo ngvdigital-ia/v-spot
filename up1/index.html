@@ -331,19 +331,29 @@
   .price-sup { font-size: 1.8rem; vertical-align: super; }
   .price-note { font-size: .88rem; color: var(--muted); margin-bottom: 32px; }
 
-  /* ─── CTA BUTTON ────────────────────────────── */
-  .cta-btn {
+  /* ── CTA BUTTON (Cakto one-click upsell) ── */
+  /* Cakto upsell buttons — styled to keep the original CTA / skip-link design */
+  cakto-upsell-buttons {
+    display: block;
+  }
+  cakto-upsell-accept {
     display: block;
     width: 100%;
     max-width: 480px;
     margin: 0 auto 16px;
+  }
+  cakto-upsell-accept::part(button) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    line-height: inherit;
+    text-align: center;
+    text-decoration: none;
     background: linear-gradient(135deg, #22a84a 0%, #168a38 100%);
     color: #fff;
     font-family: 'DM Sans', sans-serif;
     font-size: 1.05rem;
     font-weight: 700;
-    text-align: center;
-    text-decoration: none;
     padding: 20px 32px;
     border-radius: var(--radius);
     border: none;
@@ -355,30 +365,35 @@
     position: relative;
     overflow: hidden;
   }
-  .cta-btn::before {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%;
-    width: 60%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
-    transition: left .5s;
-  }
-  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 48px rgba(34,168,74,.5); filter: brightness(1.05); }
-  .cta-btn:hover::before { left: 160%; }
-  .cta-btn:active { transform: translateY(0); }
-
-  .skip-link {
+  cakto-upsell-accept::part(button)::before { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent); transition: left .5s; }
+  cakto-upsell-accept::part(button):hover { transform: translateY(-2px); box-shadow: 0 12px 48px rgba(34,168,74,.5); filter: brightness(1.05); }
+  cakto-upsell-accept::part(button):hover::before { left: 160%; }
+  cakto-upsell-accept::part(button):active { transform: translateY(0); }
+  cakto-upsell-reject {
     display: block;
+    width: 100%;
+    margin-top: 0; /* gap comes from the Yes button margin (flex container does not collapse margins) */
+    text-align: center;
+  }
+  cakto-upsell-reject::part(button) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    line-height: inherit;
     text-align: center;
     color: var(--muted);
     font-size: .82rem;
     text-decoration: underline;
     cursor: pointer;
-    margin-top: 8px;
     opacity: .6;
     transition: opacity .2s;
   }
-  .skip-link:hover { opacity: 1; }
+  cakto-upsell-reject::part(button):hover { opacity: 1; }
 
   /* ─── SECURITY BADGES ───────────────────────── */
   .badges {
@@ -744,8 +759,26 @@
       </div>
       <p class="price-note">That's about $0.40 a day.</p>
 
-      <a href="https://go.centerpag.com/PPU38CQCNKF?upsell=true" class="cta-btn">🔥 Yes — Secure My Access to the Ignition Protocol Now</a>
-      <a href="/up2/" class="skip-link">No thanks, I'll continue without the Ignition Protocol</a>
+      <div>
+        <meta charset="UTF-8">
+        <cakto-upsell-buttons>
+          <cakto-upsell-accept
+            bg-color="#0f7865"
+            text-color="#ffffff"
+            upsell-accept-url="https://roxyfox.online/up2"
+            offer-id="si4m6ay"
+            offer-type="upsell"
+            upsell-reject-url="https://roxyfox.online/up2"
+          >
+            🔥 Yes — Secure My Access to the Ignition Protocol Now
+          </cakto-upsell-accept>
+          <cakto-upsell-reject
+            upsell-reject-url="https://roxyfox.online/up2"
+          >
+            No thanks, I&#x27;ll continue without the Ignition Protocol
+          </cakto-upsell-reject>
+        </cakto-upsell-buttons>
+      </div>
 
       <div class="badges" style="margin-top:28px;">
         <div class="badge-item"><span>🔒</span> Secure Checkout</div>
@@ -794,8 +827,28 @@
     </div>
 
     <div style="margin-top:36px;" class="fade-up">
-      <a href="https://go.centerpag.com/PPU38CQCNKF?upsell=true" class="cta-btn">🔥 Yes — Secure My Access to the Ignition Protocol Now</a>
-      <a href="/up2/" class="skip-link">No thanks, I'll continue without the Ignition Protocol</a>
+      <div>
+        <meta charset="UTF-8">
+        <cakto-upsell-buttons>
+          <cakto-upsell-accept
+            bg-color="#0f7865"
+            text-color="#ffffff"
+            upsell-accept-url="https://roxyfox.online/up2"
+            offer-id="si4m6ay"
+            offer-type="upsell"
+            upsell-reject-url="https://roxyfox.online/up2"
+          >
+            🔥 Yes — Secure My Access to the Ignition Protocol Now
+          </cakto-upsell-accept>
+          <cakto-upsell-reject
+            upsell-reject-url="https://roxyfox.online/up2"
+          >
+            No thanks, I&#x27;ll continue without the Ignition Protocol
+          </cakto-upsell-reject>
+        </cakto-upsell-buttons>
+
+        <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+      </div>
     </div>
   </div>
 </section>

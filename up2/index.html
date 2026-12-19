@@ -424,19 +424,29 @@
   .price-sup { font-size: 2.2rem; vertical-align: super; color: var(--accent); }
   .price-note { font-size: .84rem; color: var(--muted); margin-bottom: 36px; }
 
-  /* ── CTA BUTTON ── */
-  .cta-btn {
+  /* ── CTA BUTTON (Cakto one-click upsell) ── */
+  /* Cakto upsell buttons — styled to keep the original CTA / skip-link design */
+  cakto-upsell-buttons {
+    display: block;
+  }
+  cakto-upsell-accept {
     display: block;
     width: 100%;
     max-width: 460px;
     margin: 0 auto 14px;
+  }
+  cakto-upsell-accept::part(button) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    line-height: inherit;
+    text-align: center;
+    text-decoration: none;
     background: linear-gradient(135deg, var(--green) 0%, var(--green-dk) 100%);
     color: #fff;
     font-family: 'Mulish', sans-serif;
     font-size: 1rem;
     font-weight: 700;
-    text-align: center;
-    text-decoration: none;
     padding: 20px 28px;
     border-radius: var(--radius);
     border: none;
@@ -448,20 +458,26 @@
     position: relative;
     overflow: hidden;
   }
-  .cta-btn::after {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%;
-    width: 60%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
-    transition: left .5s;
-  }
-  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(39,174,96,.45); filter: brightness(1.06); }
-  .cta-btn:hover::after { left: 160%; }
-  .cta-btn:active { transform: translateY(0); }
-
-  .skip-link {
+  cakto-upsell-accept::part(button)::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); transition: left .5s; }
+  cakto-upsell-accept::part(button):hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(39,174,96,.45); filter: brightness(1.06); }
+  cakto-upsell-accept::part(button):hover::after { left: 160%; }
+  cakto-upsell-accept::part(button):active { transform: translateY(0); }
+  cakto-upsell-reject {
     display: block;
+    width: 100%;
+    margin-top: 0; /* gap comes from the Yes button margin (flex container does not collapse margins) */
+    text-align: center;
+  }
+  cakto-upsell-reject::part(button) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    line-height: inherit;
     text-align: center;
     color: var(--muted);
     font-size: .8rem;
@@ -469,9 +485,8 @@
     cursor: pointer;
     opacity: .55;
     transition: opacity .2s;
-    margin-top: 6px;
   }
-  .skip-link:hover { opacity: 1; }
+  cakto-upsell-reject::part(button):hover { opacity: 1; }
 
   /* ── GUARANTEE ── */
   .guarantee-box {
@@ -710,8 +725,28 @@
       </div>
       <p class="price-note">Only the minimal operating fee of the system. No subscription. No hidden fees.</p>
 
-      <a href="https://go.centerpag.com/PPU38CQCNKH?upsell=true" class="cta-btn">✦ Yes, I want to stay hard for hours</a>
-      <a href="/up3/" class="skip-link">No, I'm fine with losing control before she's satisfied.</a>
+      <div>
+        <meta charset="UTF-8">
+        <cakto-upsell-buttons>
+          <cakto-upsell-accept
+            bg-color="#0f7865"
+            text-color="#ffffff"
+            upsell-accept-url="https://roxyfox.online/up3"
+            offer-id="rt9dgtj"
+            offer-type="upsell"
+            upsell-reject-url="https://roxyfox.online/up3"
+          >
+            ✦ Yes, I want to stay hard for hours
+          </cakto-upsell-accept>
+          <cakto-upsell-reject
+            upsell-reject-url="https://roxyfox.online/up3"
+          >
+            No, I&#x27;m fine with losing control before she&#x27;s satisfied.
+          </cakto-upsell-reject>
+        </cakto-upsell-buttons>
+
+        <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+      </div>
     </div>
 
     <div class="guarantee-box fade-up">
