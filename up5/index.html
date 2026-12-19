@@ -467,19 +467,29 @@
   .price-sup { font-size: 2rem; vertical-align: super; color: var(--accent-lt); }
   .price-note { font-size: .84rem; color: var(--muted); margin-bottom: 36px; position: relative; z-index: 1; }
 
-  /* ── CTA BUTTON ── */
-  .cta-btn {
+  /* ── CTA BUTTON (Cakto one-click upsell) ── */
+  /* Cakto upsell buttons — styled to keep the original CTA / skip-link design */
+  cakto-upsell-buttons {
+    display: block;
+  }
+  cakto-upsell-accept {
     display: block;
     width: 100%;
     max-width: 460px;
     margin: 0 auto 14px;
+  }
+  cakto-upsell-accept::part(button) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    line-height: inherit;
+    text-align: center;
+    text-decoration: none;
     background: linear-gradient(135deg, var(--green) 0%, var(--green-dk) 100%);
     color: #fff;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 1rem;
     font-weight: 700;
-    text-align: center;
-    text-decoration: none;
     padding: 20px 28px;
     border-radius: var(--radius);
     border: none;
@@ -492,20 +502,28 @@
     overflow: hidden;
     z-index: 1;
   }
-  .cta-btn::after {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%;
-    width: 60%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
-    transition: left .5s;
-  }
-  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(46,170,101,.45); filter: brightness(1.06); }
-  .cta-btn:hover::after { left: 160%; }
-  .cta-btn:active { transform: translateY(0); }
-
-  .skip-link {
+  cakto-upsell-accept::part(button)::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); transition: left .5s; }
+  cakto-upsell-accept::part(button):hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(46,170,101,.45); filter: brightness(1.06); }
+  cakto-upsell-accept::part(button):hover::after { left: 160%; }
+  cakto-upsell-accept::part(button):active { transform: translateY(0); }
+  cakto-upsell-reject {
     display: block;
+    width: 100%;
+    margin-top: 0; /* gap comes from the Yes button margin (flex container does not collapse margins) */
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  cakto-upsell-reject::part(button) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    line-height: inherit;
     text-align: center;
     color: var(--muted);
     font-size: .8rem;
@@ -513,10 +531,8 @@
     cursor: pointer;
     opacity: .55;
     transition: opacity .2s;
-    margin-top: 6px;
-    position: relative; z-index: 1;
   }
-  .skip-link:hover { opacity: 1; }
+  cakto-upsell-reject::part(button):hover { opacity: 1; }
 
   /* ── GUARANTEE ── */
   .guarantee-box {
@@ -771,8 +787,28 @@
       </div>
       <p class="price-note">Less than a single therapy session — and you do it together, at your own pace.</p>
 
-      <a href="https://go.centerpag.com/PPU38CQCNKO?upsell=true" class="cta-btn">✦ Yes, I want to make my woman completely fall in love with me</a>
-      <a href="/obg/" class="skip-link">No, I don't care about making my woman crazy about me</a>
+      <div>
+        <meta charset="UTF-8">
+        <cakto-upsell-buttons>
+          <cakto-upsell-accept
+            bg-color="#0f7865"
+            text-color="#ffffff"
+            upsell-accept-url="https://roxyfox.online/obg"
+            offer-id="3dgr3bc"
+            offer-type="upsell"
+            upsell-reject-url="https://roxyfox.online/obg"
+          >
+            ✦ Yes, I want to make my woman completely fall in love with me
+          </cakto-upsell-accept>
+          <cakto-upsell-reject
+            upsell-reject-url="https://roxyfox.online/obg"
+          >
+            No, I don&#x27;t care about making my woman crazy about me
+          </cakto-upsell-reject>
+        </cakto-upsell-buttons>
+
+        <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+      </div>
     </div>
 
     <div class="guarantee-box fade-up">
